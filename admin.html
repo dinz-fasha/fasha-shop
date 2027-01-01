@@ -114,7 +114,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 28px}
 </div>
 <nav class="tabs" id="tabs">
   <button class="tab on" data-t="dash">📊 Dashboard</button><button class="tab" data-t="ord">🧾 List Pesanan</button><button class="tab" data-t="lur">🏬 Penjualan Luring</button>
-  <button class="tab" data-t="stok">📦 List Stok</button><button class="tab" data-t="set">⚙️ Setting</button><button class="tab" data-t="log">🕘 Log History</button>
+  <button class="tab" data-t="stok">📦 List Stok</button><button class="tab" data-t="fly">🖼️ Flyer</button><button class="tab" data-t="set">⚙️ Setting</button><button class="tab" data-t="log">🕘 Log History</button>
 </nav></header>
 
 <main class="wrap">
@@ -123,6 +123,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 28px}
 <section class="pane" id="p-stok"></section>
 <section class="pane" id="p-lur"></section>
 
+<section class="pane" id="p-fly"></section>
 <section class="pane" id="p-set"></section>
 <section class="pane" id="p-log"></section>
 </main>
@@ -196,7 +197,7 @@ const RF='<button class="btn sm ghost rf" onclick="refresh()"><span>🔄</span> 
 /* Tabs */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.t)});
 function go(t){curTab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
-  ({dash:loadDash,ord:loadOrd,stok:loadStok,lur:loadLur,inp:loadKat,set:loadSet,log:loadLog})[t]()}
+  ({dash:loadDash,ord:loadOrd,stok:loadStok,lur:loadLur,fly:loadFly,inp:loadKat,set:loadSet,log:loadLog})[t]()}
 function init(){$('#atn').textContent=CFG.nama;if(CFG.logo)$('#alogo').innerHTML='<img src="'+esc(CFG.logo)+'" onerror="this.parentNode.textContent=\'🛍️\'">';
   loadDash().then(()=>setTimeout(()=>{swr('stok','admStokList',[0],r=>{STOK=r.list;KAT=r.kategori}).catch(()=>{}).then(()=>swr('ord','admOrders',[0],r=>{ORD=r}).catch(()=>{}))},900))}
 
@@ -393,4 +394,5 @@ $('#p-log').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if
 function keluar(){api('admLogout').catch(()=>{}).finally(()=>{TOKEN='';sessionStorage.removeItem('fasha_admin_token');location.href='index.html'})}
 async function startAdmin(){try{if(ADMIN_TICKET){TOKEN=await apiCall('admRedeemTicket',ADMIN_TICKET);sessionStorage.setItem('fasha_admin_token',TOKEN);history.replaceState({},'', 'admin.html')}if(!TOKEN){sesi();return}CFG=await apiCall('getAdminBoot');applyBg(CFG.logo,CFG.op);init()}catch(e){TOKEN='';sessionStorage.removeItem('fasha_admin_token');sesi();toast(errMsg(e))}}
 startAdmin();
-</script></body></html>
+</script>
+<script src="flyer.js"></script></body></html>
