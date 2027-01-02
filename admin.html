@@ -392,7 +392,8 @@ function renderLog(){
 }
 $('#p-log').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){logF=f.dataset.f;renderLog()}});
 function keluar(){api('admLogout').catch(()=>{}).finally(()=>{TOKEN='';sessionStorage.removeItem('fasha_admin_token');location.href='index.html'})}
-async function startAdmin(){try{if(ADMIN_TICKET){TOKEN=await apiCall('admRedeemTicket',ADMIN_TICKET);sessionStorage.setItem('fasha_admin_token',TOKEN);history.replaceState({},'', 'admin.html')}if(!TOKEN){sesi();return}CFG=await apiCall('getAdminBoot');applyBg(CFG.logo,CFG.op);init()}catch(e){TOKEN='';sessionStorage.removeItem('fasha_admin_token');sesi();toast(errMsg(e))}}
+async function startAdmin(){try{if(ADMIN_TICKET){TOKEN=await apiCall('admRedeemTicket',ADMIN_TICKET);sessionStorage.setItem('fasha_admin_token',TOKEN);history.replaceState({},'', 'admin.html')}if(!TOKEN){sesi();return}CFG=await apiCall('getAdminBoot');applyBg(CFG.logo,CFG.op);init()}catch(e){TOKEN='';sessionStorage.removeItem('fasha_admin_token');sesi();toast(e.message)}}
 startAdmin();
 </script>
-<script src="flyer.js"></script></body></html>
+<script src="flyer.js"></script>
+<script src="log.js"></script></body></html>
